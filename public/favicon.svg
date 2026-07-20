@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" fill="#E8E8E6"/>
+  <rect x="4" y="4" width="56" height="56" fill="none" stroke="#1C1F2A" stroke-width="3"/>
+  <!-- Arrow shape right side -->
+  <polygon points="60,32 48,22 48,42" fill="#1C1F2A"/>
+  <!-- GMD text area -->
+  <text x="8" y="26" font-family="serif" font-weight="700" font-size="13" fill="#1C1F2A" letter-spacing="1">GMD</text>
+  <text x="8" y="42" font-family="sans-serif" font-size="7" fill="#5c2000" letter-spacing="2">DIGITAL</text>
+</svg>

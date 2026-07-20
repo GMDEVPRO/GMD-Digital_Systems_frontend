@@ -1,0 +1,213 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --nav-h: 68px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.6;
+    background: #E8E8E6;
+    color: #1C1F2A;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  /* Typography */
+  .t-h1 {
+    @apply font-display text-5xl md:text-7xl lg:text-8xl font-normal leading-none text-ink;
+  }
+  .t-h2 {
+    @apply font-display text-4xl md:text-6xl lg:text-7xl font-normal leading-tight text-ink;
+  }
+  .t-h3 {
+    @apply font-display text-2xl md:text-4xl font-normal leading-snug text-ink;
+  }
+  .t-body {
+    @apply font-body text-sm md:text-base font-light leading-relaxed text-muted;
+  }
+
+  /* Eyebrow */
+  .eyebrow {
+    @apply font-body text-xs font-medium tracking-widest uppercase text-ac flex items-center gap-2;
+  }
+  .eyebrow::before {
+    content: '';
+    @apply w-7 h-0.5 bg-ac block flex-shrink-0;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center font-display text-xs font-normal tracking-widest uppercase
+           no-underline cursor-pointer border-0 px-7 py-3.5 transition-all duration-200
+           leading-snug whitespace-nowrap min-w-[160px];
+  }
+  .btn-dark {
+    @apply bg-ink text-white hover:bg-ac;
+  }
+  .btn-ghost {
+    @apply bg-transparent text-ink border-2 border-ink px-[26px] py-3 hover:bg-ink hover:text-white;
+  }
+  .btn-ac {
+    @apply bg-ac text-white hover:bg-ac-3;
+  }
+  .btn-sm {
+    @apply px-4 py-2 text-[10px] min-w-0;
+  }
+
+  /* Cards */
+  .srv-card {
+    @apply bg-white border border-black/5 p-9 transition-all duration-200 relative overflow-hidden;
+  }
+  .srv-card::before {
+    content: '';
+    @apply absolute top-0 left-0 right-0 h-0.5 bg-ac scale-x-0 transition-transform duration-300 origin-left;
+  }
+  .srv-card:hover {
+    @apply shadow-card -translate-y-0.5;
+  }
+  .srv-card:hover::before {
+    @apply scale-x-100;
+  }
+
+  /* KPI Card */
+  .kpi-card {
+    @apply bg-white p-6 border border-black/10;
+  }
+
+  /* Badge */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-medium font-body;
+  }
+  .badge-ok {
+    @apply bg-teal-bg text-emerald-700;
+  }
+  .badge-trial {
+    @apply bg-warn-bg text-amber-700;
+  }
+  .badge-suspended {
+    @apply bg-danger-bg text-red-700;
+  }
+  .badge-confirmed {
+    @apply bg-teal-bg text-emerald-700;
+  }
+  .badge-pending {
+    @apply bg-warn-bg text-amber-700;
+  }
+
+  /* Table */
+  .data-table {
+    @apply bg-white border border-black/10;
+  }
+  .data-table-head {
+    @apply grid px-5 py-3 bg-[#D4D7E3] border-b border-black/10;
+  }
+  .data-table-row {
+    @apply grid px-5 py-3.5 border-b border-black/10 items-center transition-colors duration-150 last:border-0 hover:bg-[#fafaf8];
+  }
+
+  /* Toast */
+  .toast-item {
+    @apply bg-ink text-white font-body text-sm px-6 py-3 border-l-4 border-l-ac min-w-[240px] text-center
+           animate-[slideUp_0.3s_ease_both];
+  }
+
+  /* Form elements */
+  .form-input {
+    @apply w-full px-4 py-3.5 bg-[#E8E4DD] border-0 outline-none font-body text-sm font-light text-ink
+           transition-colors duration-200 focus:bg-[#DDD9D2] placeholder:text-[#AAA] placeholder:text-xs;
+  }
+  .form-label {
+    @apply font-body text-xs font-medium text-ac mb-1.5 block;
+  }
+
+  /* Logo */
+  .logo-mark {
+    @apply font-display text-ink no-underline border-2 border-ink px-5 py-1.5 pl-3.5 relative
+           cursor-pointer inline-flex items-center transition-all duration-200 whitespace-nowrap leading-none;
+  }
+  .logo-mark::after {
+    content: '';
+    @apply absolute -right-[11px] top-1/2 -translate-y-1/2 w-0 h-0
+           border-l-[11px] border-l-ink border-t-[10px] border-t-transparent border-b-[10px] border-b-transparent
+           transition-colors duration-200;
+  }
+  .logo-mark:hover {
+    @apply text-ac border-ac;
+  }
+  .logo-mark:hover::after {
+    border-left-color: #5c2000;
+  }
+
+  /* Divider accent */
+  .div-ink { @apply w-14 h-1 bg-ink mb-6; }
+  .div-ac  { @apply w-14 h-1 bg-ac mb-6; }
+
+  /* Section spacing */
+  .sec-light { @apply bg-[#E8E8E6] py-24; }
+  .sec-dark  { @apply bg-dark py-24; }
+  .sec-mid   { @apply bg-[#D4D7E3] py-20; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Scroll animation utilities ─────────────────────────────────────────────── */
+/* These complement the inline-style approach in useScrollAnimStyle */
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Smooth reveal base — ensures no flash of invisible content */
+[data-reveal] {
+  will-change: opacity, transform;
+}
+
+/* ── PWA install prompt animation ── */
+@keyframes slideUpPwa {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.pwa-prompt {
+  animation: slideUpPwa 0.3s ease-out both;
+}
+
+/* ── Offline banner slide down ── */
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-100%); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.offline-bar {
+  animation: slideDown 0.25s ease-out both;
+}
